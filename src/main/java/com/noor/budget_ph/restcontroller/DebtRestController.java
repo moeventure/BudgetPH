@@ -7,6 +7,7 @@ import com.noor.budget_ph.repository.DebtRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -23,12 +24,12 @@ public class DebtRestController {
     DebtLogRepository debtLogRepository;
 
     @GetMapping("/getDebtList")
-    public List<Debt> getPriorityGoalByUsername(@RequestParam(name = "username")  String name){
-        return debtRepository.findByUserDebtUsername(name);
+    public List<Debt> getDebtListByUsername(Authentication authentication){
+        return debtRepository.findByUserDebtUsername(authentication.getName());
     }
 
     @GetMapping("/getDebtLogs")
-    public List<DebtLog> getPriorityGoalLogByUsername(@RequestParam(name = "id")  int id){
+    public List<DebtLog> getDebtLogByID(@RequestParam(name = "id")  int id){
         return debtLogRepository.findByDebtDebtId(id);
     }
 }

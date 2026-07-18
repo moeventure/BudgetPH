@@ -7,6 +7,7 @@ import com.noor.budget_ph.repository.PriorityGoalRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -24,8 +25,8 @@ public class PriorityGoalRestController {
     PriorityGoalLogRepository priorityGoalLogRepository;
 
     @GetMapping("/getGoalList")
-    public List<PriorityGoal> getPriorityGoalByUsername(@RequestParam(name = "username")  String name){
-        return priorityGoalRepository.findByUserGoalUsername(name);
+    public List<PriorityGoal> getPriorityGoalByUsername(Authentication authentication){
+        return priorityGoalRepository.findByUserGoalUsername(authentication.getName());
     }
 
     @GetMapping("/getGoalLogs")

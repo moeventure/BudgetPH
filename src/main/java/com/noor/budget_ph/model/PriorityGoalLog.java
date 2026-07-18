@@ -1,9 +1,12 @@
 package com.noor.budget_ph.model;
 
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.*;
 
-@Data
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 @Entity
 @Table(name = "priority_goal_log")
 public class PriorityGoalLog extends BaseEntity{

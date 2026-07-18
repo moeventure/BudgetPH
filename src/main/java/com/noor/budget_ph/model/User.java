@@ -1,22 +1,28 @@
 package com.noor.budget_ph.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotNull;
-import lombok.Data;
+import lombok.*;
 
 import java.util.List;
 
-@Data
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 @Entity
 @Table(name = "user")
 public class User {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "username")
     @NotNull
     private String username;
+
+    @NotNull
+    private String name;
 
     @NotNull @Email
     @Column(name = "email_address")
@@ -24,7 +30,7 @@ public class User {
 
     @NotNull
     @Column(name = "password")
-    @JsonIgnore
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String password;
 
     @OneToMany(mappedBy = "userIncome", fetch = FetchType.LAZY, cascade = CascadeType.PERSIST, targetEntity = Income.class)

@@ -1,25 +1,28 @@
 package com.noor.budget_ph.model;
 
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.*;
 
-import java.util.Date;
+import java.time.LocalDate;
 
-@Data
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 @Entity
 @Table(name = "expense")
-public class Expense {
+public class Expense extends BaseEntity {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "expense_id")
     private int expenseId;
     private String type;
     private double amount;
     @Column(name = "static")
     private boolean staticType;
-    private Date date;
-    private boolean deleteFlag;
+    private LocalDate date;
     private int categoryId;
+    private boolean deleteFlag;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = true)
     @JoinColumn(name = "username", referencedColumnName = "username", nullable = false)

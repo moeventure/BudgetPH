@@ -1,9 +1,12 @@
 package com.noor.budget_ph.model;
 
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.*;
 
-@Data
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 @Entity
 @Table(name = "debt_log")
 public class DebtLog extends BaseEntity{

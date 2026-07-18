@@ -5,6 +5,7 @@ import com.noor.budget_ph.repository.IncomeRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -19,7 +20,7 @@ public class IncomeRestController {
 
     @GetMapping("/getIncomeList")
     //@ResponseBody
-    public List<Income> getIncomeListByUsername(@RequestParam(name = "username")  String name){
-        return incomeRepository.findByUserIncomeUsername(name);
+    public List<Income> getIncomeListByUsername(Authentication authentication){
+        return incomeRepository.findByUserIncomeUsername(authentication.getName());
     }
 }
