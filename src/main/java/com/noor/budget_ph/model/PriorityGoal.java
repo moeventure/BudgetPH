@@ -3,6 +3,7 @@ package com.noor.budget_ph.model;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Getter
@@ -14,9 +15,9 @@ import java.util.List;
 public class PriorityGoal extends BaseEntity{
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int priorityGoalId;
+    private Long priorityGoalId;
     private String name;
-    private double goalAmount;
+    private BigDecimal goalAmount;
     private int level;
     private boolean deleteFlag;
 

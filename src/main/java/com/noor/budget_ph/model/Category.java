@@ -15,7 +15,7 @@ import lombok.Setter;
 public class Category extends BaseEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int category_id;
+    private int categoryId;
     private String name;
     private String type;
     private boolean delete_flag;

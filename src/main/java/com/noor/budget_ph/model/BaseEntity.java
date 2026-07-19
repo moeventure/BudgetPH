@@ -26,10 +26,10 @@ public class BaseEntity {
     @Column(name = "created_by", updatable = false)
     private String createdBy;
     @LastModifiedDate
-    @Column(name = "last_updated", insertable = false)
+    @Column(name = "last_updated")
     private LocalDateTime updatedAt;
     @LastModifiedBy
-    @Column(name = "last_updated_by", insertable = false)
+    @Column(name = "last_updated_by")
     private String updatedBy;
 
 }

@@ -3,6 +3,8 @@ package com.noor.budget_ph.model;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.time.LocalDate;
+
 @Getter
 @Setter
 @NoArgsConstructor
@@ -14,6 +16,7 @@ public class PriorityGoalLog extends BaseEntity{
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int priorityGoalLogId;
     private double paidAmount;
+    private LocalDate date;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = true)
     @JoinColumn(name = "priority_goal_id", referencedColumnName = "priorityGoalId", nullable = false)
