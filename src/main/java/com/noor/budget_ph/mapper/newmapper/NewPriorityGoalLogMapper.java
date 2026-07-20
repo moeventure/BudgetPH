@@ -1,9 +1,7 @@
-package com.noor.budget_ph.mapper_new;
+package com.noor.budget_ph.mapper.newmapper;
 
-import com.noor.budget_ph.dto.PriorityGoalLogDTO;
-import com.noor.budget_ph.dto_new.NewPriorityGoalLogDTO;
+import com.noor.budget_ph.dto.createdto.NewPriorityGoalLogDTO;
 import com.noor.budget_ph.model.PriorityGoalLog;
-import jakarta.validation.Valid;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 

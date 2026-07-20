@@ -1,11 +1,11 @@
 package com.noor.budget_ph.restcontroller;
 
-import com.noor.budget_ph.dto.ExpenseDTO;
-import com.noor.budget_ph.dto_new.NewExpenseDTO;
-import com.noor.budget_ph.mapper_new.NewExpenseMapper;
+import com.noor.budget_ph.dto.responsedto.ExpenseDTO;
+import com.noor.budget_ph.dto.createdto.NewExpenseDTO;
+import com.noor.budget_ph.dto.updatedto.UpdateExpenseDTO;
+import com.noor.budget_ph.mapper.newmapper.NewExpenseMapper;
 import com.noor.budget_ph.model.Expense;
 import com.noor.budget_ph.model.Response;
-import com.noor.budget_ph.repository.ExpenseRepository;
 import com.noor.budget_ph.service.ExpenseService;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
@@ -24,14 +24,11 @@ import java.util.List;
 @CrossOrigin(origins="*")
 public class ExpenseRestController {
     @Autowired
-    ExpenseRepository expenseRepository;
-    @Autowired
     ExpenseService  expenseService;
     @Autowired
     NewExpenseMapper newExpenseMapper;
 
     @GetMapping("/getExpenseList")
-    //@ResponseBody
     public List<ExpenseDTO> getExpenseList(Authentication authentication){
         return expenseService.getExpenseList(authentication.getName());
     }
@@ -48,6 +45,20 @@ public class ExpenseRestController {
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .header("isExpenseCreated", "true")
+                .body(response);
+    }
+
+    @PutMapping("/updateExpense/{expenseId}")
+    public ResponseEntity<Response> updateExpense(@RequestHeader("invocationFrom") String invocationFrom,
+                                                 @Valid @RequestBody UpdateExpenseDTO updateExpenseDTO, Authentication authentication, @PathVariable(name = "expenseId") Long id){
+        log.info(String.format("Header invocationFrom = %s", invocationFrom));
+        expenseService.updateExpense(updateExpenseDTO, authentication.getName(), id);
+        Response response = new Response();
+        response.setStatusCode("200");
+        response.setStatusMsg("Expense updated successfully");
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .header("isExpenseUpdated", "true")
                 .body(response);
     }
 

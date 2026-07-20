@@ -1,4 +1,4 @@
-package com.noor.budget_ph.dto;
+package com.noor.budget_ph.dto.responsedto;
 
 import lombok.Data;
 

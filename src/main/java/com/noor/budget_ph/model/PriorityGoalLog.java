@@ -17,6 +17,7 @@ public class PriorityGoalLog extends BaseEntity{
     private int priorityGoalLogId;
     private double paidAmount;
     private LocalDate date;
+    private LocalDate lastDeleted;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = true)
     @JoinColumn(name = "priority_goal_id", referencedColumnName = "priorityGoalId", nullable = false)

@@ -1,8 +1,9 @@
-package com.noor.budget_ph.dto;
+package com.noor.budget_ph.dto.responsedto;
 
 import lombok.Data;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 
 @Data
 public class PriorityGoalDTO {
@@ -10,4 +11,5 @@ public class PriorityGoalDTO {
     private String name;
     private BigDecimal goalAmount;
     private int level;
+    private LocalDate date;
 }

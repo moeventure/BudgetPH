@@ -2,7 +2,8 @@ package com.noor.budget_ph.model;
 
 import jakarta.persistence.*;
 import lombok.*;
-
+import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
 
 @Getter
@@ -14,12 +15,13 @@ import java.util.List;
 public class Debt extends BaseEntity{
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int debtId;
+    private Long debtId;
     private String name;
-    private double debtAmount;
+    private BigDecimal debtAmount;
     private String typeOfDebt;
     private String interestRate;
-    private boolean deleteFlag;
+    private LocalDate lastDeleted;
+    private LocalDate date;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = true)
     @JoinColumn(name = "username", referencedColumnName = "username", nullable = false)

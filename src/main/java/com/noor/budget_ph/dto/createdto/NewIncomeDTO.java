@@ -1,4 +1,4 @@
-package com.noor.budget_ph.dto_new;
+package com.noor.budget_ph.dto.createdto;
 
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotNull;

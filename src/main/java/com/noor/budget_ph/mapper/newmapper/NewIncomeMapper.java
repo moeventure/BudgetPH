@@ -1,6 +1,6 @@
-package com.noor.budget_ph.mapper_new;
+package com.noor.budget_ph.mapper.newmapper;
 
-import com.noor.budget_ph.dto_new.NewIncomeDTO;
+import com.noor.budget_ph.dto.createdto.NewIncomeDTO;
 import com.noor.budget_ph.model.Income;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;

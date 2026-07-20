@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
 
 @Getter
@@ -20,6 +21,8 @@ public class PriorityGoal extends BaseEntity{
     private BigDecimal goalAmount;
     private int level;
     private boolean deleteFlag;
+    private LocalDate date;
+    private LocalDate lastDeleted;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = true)
     @JoinColumn(name = "username", referencedColumnName = "username", nullable = false)

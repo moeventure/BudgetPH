@@ -1,13 +1,11 @@
 package com.noor.budget_ph.restcontroller;
 
-import com.noor.budget_ph.dto.IncomeDTO;
-import com.noor.budget_ph.dto_new.NewExpenseDTO;
-import com.noor.budget_ph.dto_new.NewIncomeDTO;
-import com.noor.budget_ph.mapper_new.NewIncomeMapper;
-import com.noor.budget_ph.model.Expense;
+import com.noor.budget_ph.dto.responsedto.IncomeDTO;
+import com.noor.budget_ph.dto.createdto.NewIncomeDTO;
+import com.noor.budget_ph.dto.updatedto.UpdateIncomeDTO;
+import com.noor.budget_ph.mapper.newmapper.NewIncomeMapper;
 import com.noor.budget_ph.model.Income;
 import com.noor.budget_ph.model.Response;
-import com.noor.budget_ph.repository.IncomeRepository;
 import com.noor.budget_ph.service.IncomeService;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
@@ -17,7 +15,6 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
 
 @Slf4j
@@ -27,10 +24,8 @@ import java.util.List;
 public class IncomeRestController {
     @Autowired
     IncomeService incomeService;
-
     @Autowired
     NewIncomeMapper newIncomeMapper;
-
 
     @GetMapping("/getIncomeList")
     public List<IncomeDTO> getIncomeList(Authentication authentication){
@@ -49,6 +44,20 @@ public class IncomeRestController {
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .header("isIncomeCreated", "true")
+                .body(response);
+    }
+
+    @PutMapping("/updateIncome/{incomeId}")
+    public ResponseEntity<Response> updateIncome(@RequestHeader("invocationFrom") String invocationFrom,
+                                                 @Valid @RequestBody UpdateIncomeDTO updateIncomeDTO, Authentication authentication, @PathVariable(name = "incomeId") Long id){
+        log.info(String.format("Header invocationFrom = %s", invocationFrom));
+        incomeService.updateIncome(updateIncomeDTO, authentication.getName(), id);
+        Response response = new Response();
+        response.setStatusCode("200");
+        response.setStatusMsg("Income updated successfully");
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .header("isIncomeUpdated", "true")
                 .body(response);
     }
 }
