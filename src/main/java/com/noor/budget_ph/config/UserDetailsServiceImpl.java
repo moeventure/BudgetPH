@@ -1,4 +1,4 @@
-package com.noor.budget_ph.service;
+package com.noor.budget_ph.config;
 
 import com.noor.budget_ph.model.User;
 import com.noor.budget_ph.repository.UserRepository;
@@ -10,7 +10,6 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class UserDetailsServiceImpl implements UserDetailsService {
-
     @Autowired
     UserRepository userRepository;
 
