@@ -1,5 +1,6 @@
 package com.noor.budget_ph.restcontroller;
 
+import com.noor.budget_ph.dto.responsedto.UserDTO;
 import com.noor.budget_ph.model.Response;
 import com.noor.budget_ph.model.User;
 import com.noor.budget_ph.model.LoginRequest;
@@ -31,7 +32,7 @@ public class UserRestController {
     AuthenticationManager authenticationManager;
 
     @GetMapping("/getUser")
-    public User getUser(Authentication authentication){
+    public UserDTO getUser(Authentication authentication){
         return userService.getUser(authentication.getName());
     }
 

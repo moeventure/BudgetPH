@@ -1,5 +1,7 @@
 package com.noor.budget_ph.service;
 
+import com.noor.budget_ph.dto.responsedto.UserDTO;
+import com.noor.budget_ph.mapper.responsemapper.UserMapper;
 import com.noor.budget_ph.model.User;
 import com.noor.budget_ph.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,9 +14,11 @@ public class UserService {
     UserRepository userRepository;
     @Autowired
     PasswordEncoder passwordEncoder;
+    @Autowired
+    UserMapper userMapper;
 
-    public User getUser(String name) {
-        return userRepository.findByUsername(name);
+    public UserDTO getUser(String name) {
+        return userMapper.toDTO(userRepository.findByUsername(name));
     }
 
     public void registerUser(User user) throws Exception {
