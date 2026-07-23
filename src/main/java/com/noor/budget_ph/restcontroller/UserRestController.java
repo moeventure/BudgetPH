@@ -35,7 +35,7 @@ public class UserRestController {
         return userService.getUser(authentication.getName());
     }
 
-    @PostMapping("/apiLogin")
+    @PostMapping("/login")
     public ResponseEntity<?> login(
             @RequestBody LoginRequest request,
             HttpServletRequest httpRequest) {
@@ -58,19 +58,19 @@ public class UserRestController {
         return ResponseEntity.ok("Login successful");
     }
 
-    @PostMapping("/logout")
-    public ResponseEntity<?> logout(
-            HttpServletRequest request) {
-
-        HttpSession session = request.getSession(false);
-
-        if (session != null) {
-            session.invalidate();
-        }
-
-        SecurityContextHolder.clearContext();
-        return ResponseEntity.ok("Logged out");
-    }
+//    @PostMapping("/logout")
+//    public ResponseEntity<?> logout(
+//            HttpServletRequest request) {
+//
+//        HttpSession session = request.getSession(false);
+//
+//        if (session != null) {
+//            session.invalidate();
+//        }
+//
+//        SecurityContextHolder.clearContext();
+//        return ResponseEntity.ok("Logged out");
+//    }
 
     @PostMapping("/registerUser")
     public ResponseEntity<Response> registerUser(@RequestHeader("invocationFrom") String invocationFrom,
